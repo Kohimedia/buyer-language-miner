@@ -26,14 +26,39 @@ into a phrase bank tagged by theme, segment, and source.
 Trigger phrases: "what do our customers actually say", "mine our call notes for phrases", "find
 the recurring objections", "apa ayat pelanggan sebenarnya guna".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/buyer-language-miner` | `.claude/skills/buyer-language-miner` |
+| OpenAI Codex | `~/.agents/skills/buyer-language-miner` | `.agents/skills/buyer-language-miner` |
+| OpenCode | `~/.config/opencode/skills/buyer-language-miner` | `.opencode/skills/buyer-language-miner` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/buyer-language-miner.git ~/.claude/skills/buyer-language-miner
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/buyer-language-miner.git ~/.agents/skills/buyer-language-miner
+```
+
+Older Codex builds read `~/.codex/skills/buyer-language-miner` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -77,7 +102,7 @@ assumption.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 6/10 cases, mean score 70.4.
+Status: passed 9/10 cases (mean score 88.8) on 2026-12-06.
 
 ## Regional notes
 
